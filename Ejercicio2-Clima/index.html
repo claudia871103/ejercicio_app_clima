@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta el clima actual de cualquier ciudad con OpenWeatherMap.">
+  <title>Atmósfera · Clima actual</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="Inicio"><i aria-hidden="true">◌</i> Atmósfera</a>
+    <span class="api-status"><i aria-hidden="true"></i> OpenWeatherMap conectada</span>
+  </header>
+
+  <main class="app">
+    <section class="intro">
+      <p class="eyebrow">Clima en tiempo real</p>
+      <h1>¿Qué tiempo hace <span>hoy?</span></h1>
+      <p>Busca cualquier ciudad del mundo y consulta sus condiciones actuales.</p>
+
+      <form id="search-form" class="search" role="search">
+        <label class="sr-only" for="search-input">Nombre de la ciudad</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Ejemplo: Medellín, Bogotá, Madrid…" autocomplete="off" required>
+        <button type="submit">Consultar</button>
+      </form>
+
+      <div class="search-tools">
+        <button id="location-btn" type="button" class="location-btn">◎ Usar mi ubicación</button>
+        <div class="suggestions" aria-label="Ciudades sugeridas">
+          <span>Prueba:</span>
+          <button type="button" data-city="Bogotá">Bogotá</button>
+          <button type="button" data-city="Cartagena">Cartagena</button>
+          <button type="button" data-city="London">Londres</button>
+        </div>
+      </div>
+
+      <div id="placeholder" class="placeholder">
+        <div class="placeholder-orbit"><span aria-hidden="true">☀</span></div>
+        <p>Tu reporte del clima aparecerá aquí.</p>
+      </div>
+      <div id="loader" class="loader hidden" role="status"><span class="spinner"></span><p>Consultando la atmósfera…</p></div>
+      <div id="error" class="error-box hidden" role="alert"></div>
+    </section>
+
+    <section id="weather-card" class="weather-card hidden" aria-live="polite">
+      <div class="card-head">
+        <div>
+          <p class="overline">Condiciones actuales</p>
+          <h2 id="city-name"></h2>
+          <p id="date-time" class="date"></p>
+        </div>
+        <div class="unit-toggle" aria-label="Unidad de temperatura">
+          <button id="celsius-btn" type="button" class="active" aria-pressed="true">°C</button>
+          <button id="fahrenheit-btn" type="button" aria-pressed="false">°F</button>
+        </div>
+      </div>
+
+      <div class="main-weather">
+        <div class="weather-visual">
+          <span class="weather-halo" aria-hidden="true"></span>
+          <img id="weather-icon" src="" alt="">
+        </div>
+        <div class="temp-block">
+          <p id="temperature" class="temperature"></p>
+          <p id="description" class="description"></p>
+          <p id="temp-range" class="range"></p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat"><span class="stat-icon" aria-hidden="true">◒</span><div><p>Sensación</p><strong id="feels-like"></strong></div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">◉</span><div><p>Humedad</p><strong id="humidity"></strong></div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">≋</span><div><p>Viento</p><strong id="wind"></strong></div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">↕</span><div><p>Presión</p><strong id="pressure"></strong></div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">◐</span><div><p>Amanecer</p><strong id="sunrise"></strong></div></article>
+        <article class="stat"><span class="stat-icon" aria-hidden="true">◑</span><div><p>Atardecer</p><strong id="sunset"></strong></div></article>
+        <article class="stat wide"><span class="stat-icon" aria-hidden="true">◎</span><div><p>Visibilidad</p><strong id="visibility"></strong></div></article>
+      </div>
+
+      <p class="source">Datos actuales proporcionados por <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+    </section>
+  </main>
+
+  <footer><p>Proyecto académico · Consumo de APIs con JavaScript</p><p id="last-update">Esperando una consulta</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
